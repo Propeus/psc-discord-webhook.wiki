@@ -292,3 +292,106 @@ Write-Host $message.Generate();
 ```
 
 ### using module
+Definindo nome do bot
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message= $metadata.GoMessage();
+$message.username = "nome do bot"
+$metadata.SendMessage();
+```
+
+Definindo avatar do bot
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message= $metadata.GoMessage();
+$message.avatar_url = "https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg"
+$metadata.SendMessage();
+```
+
+Definindo conteudo do bot
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message= $metadata.GoMessage();
+$message.content = "Conteudo"
+$metadata.SendMessage();
+```
+
+Definindo nome do bot por metodo
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message= $metadata.GoMessage();
+$message= $message.SetUsername("nome do bot")
+$metadata.SendMessage();
+```
+
+Definindo avatar do bot por metodo
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message= $metadata.GoMessage();
+$message= $message.SetAvatarUrl("https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg")
+$metadata.SendMessage();
+```
+
+Definindo conteudo do bot por metodo
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message= $metadata.GoMessage();
+$message= $message.SetContent("Conteudo")
+$metadata.SendMessage();
+```
+
+Adicionando novo embed com titulo
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message= $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new("titulo")
+$message.embeds.Add($embed)
+$metadata.SendMessage();
+```
+
+Adicionando novo embed com titulo e descricao
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message= $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new("titulo","descricao")
+$message.embeds.Add($embed)
+$metadata.SendMessage();
+```
+
+Adicionando novo embed com titulo com link e descricao
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message= $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new("titulo","descricao","https://github.com/Propeus/psc-discord-webhook/")
+$message.embeds.Add($embed)
+$metadata.SendMessage();
+```
+
+Adicionando novo embed com titulo com link, descricao e cor
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message= $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new("titulo","descricao","https://github.com/Propeus/psc-discord-webhook/","Red")
+$message.embeds.Add($embed)
+$metadata.SendMessage();
+```
+
+Adicionando novo embed com titulo, descricao e cor
+```powershell
+$cor = [Colors]::Red
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message= $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new("titulo","descricao", $cor)
+$message.embeds.Add($embed)
+$metadata.SendMessage();
+```
+
+Gerando JSON da mensagem
+```powershell
+$cor = [Colors]::Red
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message= $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new("titulo","descricao", $cor)
+$message.embeds.Add($embed)
+Write-Host $message.Generate();
+```
