@@ -15,11 +15,11 @@ Classe principal que possui a URL, validação, mensagem e função de envio da 
   * [DiscordMessage]SetAvatarUrl([string]$avatar_url)
   * [DiscordMessage]SetContent([string]$content)
   * [DiscordEmbed]GoNewEmbed()
-  * [DiscordEmbed]AddEmbed([string]$title)
-  * [DiscordEmbed]AddEmbed([string]$title, [string]$description)
-  * [DiscordEmbed]AddEmbed([string]$title, [string]$description, [string]$url)
-  * [DiscordEmbed]AddEmbed([string]$title, [string]$description, [Colors]$color)
-  * [DiscordEmbed]AddEmbed([string]$title, [string]$description, [string]$url, [string]$color)
+  * [DiscordMessage]AddEmbed([string]$title)
+  * [DiscordMessage]AddEmbed([string]$title, [string]$description)
+  * [DiscordMessage]AddEmbed([string]$title, [string]$description, [string]$url)
+  * [DiscordMessage]AddEmbed([string]$title, [string]$description, [Colors]$color)
+  * [DiscordMessage]AddEmbed([string]$title, [string]$description, [string]$url, [string]$color)
   * [string]Generate()
 
 ## Propriedades
@@ -188,3 +188,107 @@ Classe principal que possui a URL, validação, mensagem e função de envio da 
 * Retorno: string
 * Estático: Não
 * Parametros: N/A
+
+
+## Exemplos
+
+### cmdlet
+Definindo nome do bot
+```powershell
+$metadata = New-DiscordMetadata -url_webhook $wh
+$message= $metadata.GoMessage();
+$message.username = "nome do bot"
+$metadata.SendMessage();
+```
+
+Definindo avatar do bot
+```powershell
+$metadata = New-DiscordMetadata -url_webhook $wh
+$message= $metadata.GoMessage();
+$message.avatar_url = "https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg"
+$metadata.SendMessage();
+```
+
+Definindo conteudo do bot
+```powershell
+$metadata = New-DiscordMetadata -url_webhook $wh
+$message= $metadata.GoMessage();
+$message.content = "Conteudo"
+$metadata.SendMessage();
+```
+
+Definindo nome do bot por metodo
+```powershell
+$metadata = New-DiscordMetadata -url_webhook $wh
+$message= $metadata.GoMessage();
+$message= $message.SetUsername("nome do bot")
+$metadata.SendMessage();
+```
+
+Definindo avatar do bot por metodo
+```powershell
+$metadata = New-DiscordMetadata -url_webhook $wh
+$message= $metadata.GoMessage();
+$message= $message.SetAvatarUrl("https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg")
+$metadata.SendMessage();
+```
+
+Definindo conteudo do bot por metodo
+```powershell
+$metadata = New-DiscordMetadata -url_webhook $wh
+$message= $metadata.GoMessage();
+$message= $message.SetContent("Conteudo")
+$metadata.SendMessage();
+```
+
+Adicionando novo embed com titulo
+```powershell
+$metadata = New-DiscordMetadata -url_webhook $wh
+$message= $metadata.GoMessage();
+$message = $message.AddEmbed("titulo")
+$metadata.SendMessage();
+```
+
+Adicionando novo embed com titulo e descricao
+```powershell
+$metadata = New-DiscordMetadata -url_webhook $wh
+$message= $metadata.GoMessage();
+$message = $message.AddEmbed("titulo","descricao")
+$metadata.SendMessage();
+```
+
+Adicionando novo embed com titulo com link e descricao
+```powershell
+$metadata = New-DiscordMetadata -url_webhook $wh
+$message= $metadata.GoMessage();
+$message = $message.AddEmbed("titulo","descricao","https://github.com/Propeus/psc-discord-webhook/")
+$metadata.SendMessage();
+```
+
+Adicionando novo embed com titulo com link, descricao e cor
+```powershell
+$metadata = New-DiscordMetadata -url_webhook $wh
+$message= $metadata.GoMessage();
+$message = $message.AddEmbed("titulo","descricao","https://github.com/Propeus/psc-discord-webhook/","Red")
+$metadata.SendMessage();
+```
+
+Adicionando novo embed com titulo, descricao e cor
+```powershell
+$cor = Get-DiscordColor -nameColor "Red"
+$metadata = New-DiscordMetadata -url_webhook $wh
+$message= $metadata.GoMessage();
+$message = $message.AddEmbed("titulo","descricao", $cor)
+$metadata.SendMessage();
+```
+
+Gerando JSON da mensagem
+```powershell
+$cor = Get-DiscordColor -nameColor "Red"
+$metadata = New-DiscordMetadata -url_webhook $wh
+$message= $metadata.GoMessage();
+$message = $message.AddEmbed("titulo","descricao", $cor)
+Write-Host $message.Generate();
+```
+
+### using module
