@@ -1,5 +1,5 @@
 # DiscordMessage
-Classe principal que possui a URL, validação, mensagem e função de envio da mensagem.
+Classe que monta a mensagem para ser enviado no webhook.
 
 * Construtor
   * DiscordMessage([string]$content, [string]$username, [string]$avatar_url)
