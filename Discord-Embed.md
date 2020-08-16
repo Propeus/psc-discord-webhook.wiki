@@ -6,7 +6,7 @@ Classe de constrói um embed para a mensagem
   * DiscordEmbed([string]$title)
   * DiscordEmbed([string]$title, [string]$description)
   * DiscordEmbed([string]$title, [string]$description, [string]$url)
-  * DiscordEmbed([string]$title, [string]$description, [Colors]$color) 
+  * DiscordEmbed([string]$title, [string]$description, [Colors]$color)
   * DiscordEmbed([string]$title, [string]$description, [string]$url, [string]$color)
 * Propriedades
   * title
@@ -27,7 +27,7 @@ Classe de constrói um embed para a mensagem
   * [DiscordEmbedAutor]GoAutor()
   * [DiscordEmbed]SetAutor([string]$name)
   * [DiscordEmbed]SetAutor([string]$name, [string]$url)
-  * [DiscordEmbed]SetAutor([string]$name, [string]$url, [string]$icon_url) 
+  * [DiscordEmbed]SetAutor([string]$name, [string]$url, [string]$icon_url)
   * [DiscordEmbedImage]GoImage()
   * [DiscordEmbed]SetImage([string]$url)
   * [DiscordEmbedThumbnail]GoThumbnail()
@@ -38,7 +38,7 @@ Classe de constrói um embed para a mensagem
   * [DiscordEmbed]SetTimestamp([datetime]$timestamp)
   * [DiscordEmbed]SetTimestampNow()
   * [DiscordEmbedField]GoNewField()
-  * [DiscordEmbedField]GoIndexField([int]$index) 
+  * [DiscordEmbedField]GoIndexField([int]$index)
   * [DiscordEmbed]AddField([string]$name, [string]$value)
   * [DiscordEmbed]AddField([string]$name, [string]$value, [bool]$inline)
 
@@ -361,7 +361,7 @@ Definindo titulo do embed por função
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $embed= $message.GoNewEmbed();
-$embed.SetTitle("titulo")
+$embed= $embed.SetTitle("titulo")
 $metadata.SendMessage();
 ```
 
@@ -370,7 +370,7 @@ Definindo descrição do embed por função
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $embed= $message.GoNewEmbed();
-$embed.SetDescription("descricao")
+$embed= $embed.SetDescription("descricao")
 $metadata.SendMessage();
 ```
 
@@ -379,8 +379,8 @@ Definindo link do embed por função
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $embed= $message.GoNewEmbed();
-$embed.SetTitle("titulo")
-$embed.SetUrl("https://github.com/Propeus/psc-discord-webhook/")
+$embed= $embed.SetTitle("titulo")
+$embed= $embed.SetUrl("https://github.com/Propeus/psc-discord-webhook/")
 $metadata.SendMessage();
 ```
 
@@ -389,8 +389,8 @@ Definindo cor do embed por função
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $embed= $message.GoNewEmbed();
-$embed.SetTitle("titulo");
-$embed.SetColorName("Red");
+$embed= $embed.SetTitle("titulo");
+$embed= $embed.SetColorName("Red");
 $metadata.SendMessage();
 ```
 
@@ -399,7 +399,7 @@ Definindo nome do autor do embed por função
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $embed= $message.GoNewEmbed();
-$embed.SetAutor("nome autor");
+$embed= $embed.SetAutor("nome autor");
 $metadata.SendMessage();
 ```
 
@@ -408,7 +408,7 @@ Definindo nome do autor e link do embed por função
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $embed= $message.GoNewEmbed();
-$embed.SetAutor("nome autor","https://github.com/Propeus/psc-discord-webhook/");
+$embed= $embed.SetAutor("nome autor","https://github.com/Propeus/psc-discord-webhook/");
 $metadata.SendMessage();
 ```
 
@@ -417,8 +417,9 @@ Definindo nome do autor e link com icone do embed por função
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $embed= $message.GoNewEmbed();
-$embed.SetAutor("nome autor","https://github.com/Propeus/psc-discord-webhook/","https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg");
+$embed= $embed.SetAutor("nome autor","https://github.com/Propeus/psc-discord-webhook/","https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg");
 $metadata.SendMessage();
+
 ```
 
 Definindo url de imagem no embed por função
@@ -426,7 +427,7 @@ Definindo url de imagem no embed por função
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $embed= $message.GoNewEmbed();
-$embed.SetImage("https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg");
+$embed= $embed.SetImage("https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg");
 $metadata.SendMessage();
 ```
 
@@ -435,7 +436,7 @@ Definindo url de thumbnail no embed por função
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $embed= $message.GoNewEmbed();
-$embed.SetThumbnail("https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg");
+$embed= $embed.SetThumbnail("https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg");
 $metadata.SendMessage();
 ```
 
@@ -444,7 +445,7 @@ Definindo texto no rodapé do embed por função
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $embed= $message.GoNewEmbed();
-$embed.SetFooter("Texto do footer");
+$embed= $embed.SetFooter("Texto do footer");
 $metadata.SendMessage();
 ```
 
@@ -453,7 +454,7 @@ Definindo texto no rodapé com icone do embed por função
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $embed= $message.GoNewEmbed();
-$embed.SetFooter("Texto do footer","https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg");
+$embed= $embed.SetFooter("Texto do footer","https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg");
 $metadata.SendMessage();
 ```
 
@@ -462,7 +463,7 @@ Definindo uma data no rodapé do embed por função
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $embed= $message.GoNewEmbed();
-$embed.SetTimestamp(Get-Date);
+$embed= $embed.SetTimestamp((Get-Date));
 $metadata.SendMessage();
 ```
 
@@ -471,7 +472,7 @@ Definindo uma data atual no rodapé do embed por função
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $embed= $message.GoNewEmbed();
-$embed.SetTimestampNow();
+$embed= $embed.SetTimestampNow();
 $metadata.SendMessage();
 ```
 
