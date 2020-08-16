@@ -198,6 +198,7 @@ Definindo nome do bot
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $message.username = "nome do bot"
+$message.content = "Altera o nome do bot"
 $metadata.SendMessage();
 ```
 
@@ -206,6 +207,7 @@ Definindo avatar do bot
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $message.avatar_url = "https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg"
+$message.content = "Altera o icone do bot"
 $metadata.SendMessage();
 ```
 
@@ -222,6 +224,7 @@ Definindo nome do bot por metodo
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $message= $message.SetUsername("nome do bot")
+$message= $message.SetContent("Altera o nome do bot por função")
 $metadata.SendMessage();
 ```
 
@@ -230,6 +233,7 @@ Definindo avatar do bot por metodo
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $message= $message.SetAvatarUrl("https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg")
+$message= $message.SetContent("Altera o avatar do bot por função")
 $metadata.SendMessage();
 ```
 
@@ -241,7 +245,7 @@ $message= $message.SetContent("Conteudo")
 $metadata.SendMessage();
 ```
 
-Adicionando novo embed com titulo
+Adicionando novo embed com titulo por metodo
 ```powershell
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
@@ -249,7 +253,7 @@ $message = $message.AddEmbed("titulo")
 $metadata.SendMessage();
 ```
 
-Adicionando novo embed com titulo e descricao
+Adicionando novo embed com titulo e descricao por metodo
 ```powershell
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
@@ -261,7 +265,7 @@ Adicionando novo embed com titulo com link e descricao
 ```powershell
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
-$message = $message.AddEmbed("titulo","descricao","https://github.com/Propeus/psc-discord-webhook/")
+$message = $message.AddEmbed("titulo com link","descricao","https://github.com/Propeus/psc-discord-webhook/")
 $metadata.SendMessage();
 ```
 
@@ -269,7 +273,7 @@ Adicionando novo embed com titulo com link, descricao e cor
 ```powershell
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
-$message = $message.AddEmbed("titulo","descricao","https://github.com/Propeus/psc-discord-webhook/","Red")
+$message = $message.AddEmbed("titulo com link com cor vermelho","descricao","https://github.com/Propeus/psc-discord-webhook/","Red")
 $metadata.SendMessage();
 ```
 
@@ -278,7 +282,7 @@ Adicionando novo embed com titulo, descricao e cor
 $cor = Get-DiscordColor -nameColor "Red"
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
-$message = $message.AddEmbed("titulo","descricao", $cor)
+$message = $message.AddEmbed("titulo com embed vermelho","descricao", $cor)
 $metadata.SendMessage();
 ```
 
@@ -287,7 +291,7 @@ Gerando JSON da mensagem
 $cor = Get-DiscordColor -nameColor "Red"
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
-$message = $message.AddEmbed("titulo","descricao", $cor)
+$message = $message.AddEmbed("titulo com embed vermelho","descricao", $cor)
 Write-Host $message.Generate();
 ```
 
@@ -297,6 +301,7 @@ Definindo nome do bot
 [DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
 [DiscordMessage]$message= $metadata.GoMessage();
 $message.username = "nome do bot"
+$message.content = "Altera o nome do bot"
 $metadata.SendMessage();
 ```
 
@@ -305,6 +310,7 @@ Definindo avatar do bot
 [DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
 [DiscordMessage]$message= $metadata.GoMessage();
 $message.avatar_url = "https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg"
+$message.content = "Altera o icone do bot"
 $metadata.SendMessage();
 ```
 
@@ -321,6 +327,7 @@ Definindo nome do bot por metodo
 [DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
 [DiscordMessage]$message= $metadata.GoMessage();
 $message= $message.SetUsername("nome do bot")
+$message= $message.SetContent("Altera o nome do bot por função")
 $metadata.SendMessage();
 ```
 
