@@ -82,6 +82,7 @@ Classe principal que possui a URL, validação, mensagem e função de envio da 
 ## Exemplos
 
 ### cmdlet
+
 Importar modulo
 ```powershell
 Import-Module "psc-discord-webhook.psd1" -Force -Global
@@ -122,3 +123,6 @@ Envio de conteúdo
 $metadata.message.content = "Conteudo"
 $metadata.SendMessage();
 ```
+
+### using module
+
