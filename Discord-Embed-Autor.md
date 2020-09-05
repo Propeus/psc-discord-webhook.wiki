@@ -28,7 +28,7 @@ Classe que define um autor para a embed
 * Valor padrão: N/A
 
 ### icon_url
-* Descrição: Define um icone para o autor da embed
+* Descrição: Define um ícone para o autor da embed
 * Tipo: string
 * Obrigatório: Não
 * Valor padrão: N/A
@@ -67,3 +67,67 @@ Classe que define um autor para a embed
     * Tipo: string
     * Obrigatório: Sim
     * Valor padrão: N/A
+
+## Exemplos
+
+### cmdlet
+
+Define nome do autor por função
+```powershell
+$metadata = New-DiscordMetadata -url_webhook $wh
+$message= $metadata.GoMessage();
+$embed= $message.GoNewEmbed();
+$embed= $embed.SetAutor("nome autor");
+$metadata.SendMessage();
+```
+
+Define nome do autor e link por função
+```powershell
+$metadata = New-DiscordMetadata -url_webhook $wh
+$message= $metadata.GoMessage();
+$embed= $message.GoNewEmbed();
+$embed= $embed.SetAutor("nome autor","https://github.com/Propeus/psc-discord-webhook/");
+$metadata.SendMessage();
+```
+
+Define nome do autor, link e icone por função
+```powershell
+$metadata = New-DiscordMetadata -url_webhook $wh
+$message= $metadata.GoMessage();
+$embed= $message.GoNewEmbed();
+$embed= $embed.SetAutor("nome autor","https://github.com/Propeus/psc-discord-webhook/","https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg");
+$metadata.SendMessage();
+```
+
+Define nome do autor por propriedade
+```powershell
+$metadata = New-DiscordMetadata -url_webhook $wh
+$message= $metadata.GoMessage();
+$embed= $message.GoNewEmbed();
+$autor= $embed.GoAutor();
+$autor.name="nome autor"
+$metadata.SendMessage();
+```
+
+Define nome do autor, link por propriedade
+```powershell
+$metadata = New-DiscordMetadata -url_webhook $wh
+$message= $metadata.GoMessage();
+$embed= $message.GoNewEmbed();
+$autor= $embed.GoAutor();
+$autor.name="nome autor"
+$autor.url="https://github.com/Propeus/psc-discord-webhook/"
+$metadata.SendMessage();
+```
+
+Define nome do autor, link e icone por propriedade
+```powershell
+$metadata = New-DiscordMetadata -url_webhook $wh
+$message= $metadata.GoMessage();
+$embed= $message.GoNewEmbed();
+$autor= $embed.GoAutor();
+$autor.name="nome autor"
+$autor.url="https://github.com/Propeus/psc-discord-webhook/"
+$autor.icon_url="https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg"
+$metadata.SendMessage();
+```
