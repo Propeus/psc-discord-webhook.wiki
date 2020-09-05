@@ -495,3 +495,268 @@ $metadata.SendMessage();
 ```
 
 ### using module
+
+Definindo titulo do embed
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed.title = "titulo"
+$metadata.SendMessage();
+```
+
+Definindo titulo do embed por função
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed = $embed.SetTitle("titulo")
+$metadata.SendMessage();
+```
+
+Definindo descrição do embed
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed.description = "descricao"
+$metadata.SendMessage();
+```
+
+Definindo descrição do embed por função
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed = $embed.SetDescription("descricao")
+$metadata.SendMessage();
+```
+
+Definindo link do embed
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed.title = "titulo"
+$embed.url = "https://github.com/Propeus/psc-discord-webhook/"
+$metadata.SendMessage();
+```
+
+Definindo link do embed por função
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed = $embed.SetTitle("titulo")
+$embed = $embed.SetUrl("https://github.com/Propeus/psc-discord-webhook/")
+$metadata.SendMessage();
+```
+
+Definindo cor do embed
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed.title = "titulo"
+$embed.color = [Colors]::Red;
+$metadata.SendMessage();
+```
+
+Definindo cor do embed por função
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed = $embed.SetTitle("titulo");
+$embed = $embed.SetColorName("Red");
+$metadata.SendMessage();
+```
+
+Definindo nome do autor do embed
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed.author = [DiscordEmbedAutor]::new('nome autor')
+$metadata.SendMessage();
+```
+
+Definindo nome do autor do embed por função
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed = $embed.SetAutor("nome autor");
+$metadata.SendMessage();
+```
+
+Definindo nome do autor e link do embed
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed.author = [DiscordEmbedAutor]::new('nome autor', "https://github.com/Propeus/psc-discord-webhook/")
+$metadata.SendMessage();
+```
+
+Definindo nome do autor e link do embed por função
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed = $embed.SetAutor("nome autor", "https://github.com/Propeus/psc-discord-webhook/");
+$metadata.SendMessage();
+```
+
+Definindo nome do autor e link com icone do embed
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed.author = [DiscordEmbedAutor]::new("nome autor", "https://github.com/Propeus/psc-discord-webhook/", "https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg")
+$metadata.SendMessage();
+```
+
+Definindo nome do autor e link com icone do embed por função
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed = $embed.SetAutor("nome autor", "https://github.com/Propeus/psc-discord-webhook/", "https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg");
+$metadata.SendMessage();
+```
+
+Definindo url de imagem no embed
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed.image = [DiscordEmbedImage]::new("https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg");
+$metadata.SendMessage();
+```
+
+Definindo url de imagem no embed por função
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed = $embed.SetImage("https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg");
+$metadata.SendMessage();
+```
+
+Definindo url de thumbnail no embed
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed.thumbnail = [DiscordEmbedThumbnail]::new("https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg");
+$metadata.SendMessage();
+```
+
+Definindo url de thumbnail no embed por função
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed = $embed.SetThumbnail("https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg");
+$metadata.SendMessage();
+```
+
+Definindo texto no rodapé do embed
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed.footer = [DiscordEmbedFooter]::new("Texto do footer");
+$metadata.SendMessage();
+```
+
+Definindo texto no rodapé do embed por função
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed = $embed.SetFooter("Texto do footer")
+$metadata.SendMessage();
+```
+
+Definindo texto no rodapé com icone do embed por função
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed.footer = [DiscordEmbedFooter]::new("Texto do footer", "https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg");
+$metadata.SendMessage();
+```
+
+Definindo uma data no rodapé do embed por função
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed = $embed.SetFooter("Texto do footer", "https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg");
+$metadata.SendMessage();
+```
+
+Definindo uma data atual no rodapé do embed
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed.timestamp = Get-Date;
+$metadata.SendMessage();
+```
+
+Definindo uma data atual no rodapé do embed por função
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed = $embed.SetTimestamp((Get-Date));
+$metadata.SendMessage();
+```
+
+Definindo uma data atual no rodapé do embed por função
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed = $embed.SetTimestampNow();
+$metadata.SendMessage();
+```
+
+Definindo um campo com nome e valor no embed
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed.fields.Add([DiscordEmbedField]::new("Nome", "valor"));
+$metadata.SendMessage();
+```
+
+Definindo um campo com nome e valor no embed por função
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed.AddField("Nome", "valor");
+$metadata.SendMessage();
+```
+
+Definindo um campo com nome e valor em linha no embed
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed.fields.Add([DiscordEmbedField]::new("Nome", "valor", $true));
+$metadata.SendMessage();
+```
+
+Definindo um campo com nome e valor em linha no embed por função
+```powershell
+[DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
+[DiscordMessage]$message = $metadata.GoMessage();
+[DiscordEmbed]$embed = [DiscordEmbed]::new()
+$embed.AddField("Nome", "valor", $true);
+$metadata.SendMessage();
+```
