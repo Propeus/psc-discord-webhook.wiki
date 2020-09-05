@@ -1,5 +1,5 @@
 # DiscordEmbed
-Classe de constrói um embed para a mensagem
+Classe que constrói um embed para a mensagem
 
 * Construtor
   * DiscordEmbed()
