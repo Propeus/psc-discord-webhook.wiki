@@ -1,18 +1,18 @@
-# DiscordEmbedAutor
+# DiscordEmbedAuthor
 Classe que define um autor para a embed
 
 * Construtor
-  * DiscordEmbedAutor([string]$name)
-  * DiscordEmbedAutor([string]$name, [string]$url)
-  * DiscordEmbedAutor([string]$name, [string]$url, [string]$icon_url)
+  * DiscordEmbedAuthor([string]$name)
+  * DiscordEmbedAuthor([string]$name, [string]$url)
+  * DiscordEmbedAuthor([string]$name, [string]$url, [string]$icon_url)
 * Propriedades
   * name
   * url
   * icon_url
 * Metodos
-  * [DiscordEmbedAutor]SetName([string]$name) 
-  * [DiscordEmbedAutor]SetUrl([string]$url) 
-  * [DiscordEmbedAutor]SetIconUrl([string]$icon_url) 
+  * [DiscordEmbedAuthor]SetName([string]$name) 
+  * [DiscordEmbedAuthor]SetUrl([string]$url) 
+  * [DiscordEmbedAuthor]SetIconUrl([string]$icon_url) 
 
 ## Propriedades
 ### name
@@ -37,7 +37,7 @@ Classe que define um autor para a embed
 
 ### SetUsername
 * Descrição: Define um nome para o autor do embed
-* Retorno: DiscordEmbedAutor
+* Retorno: DiscordEmbedAuthor
 * Estático: Não
 * Parametros:
   * name
@@ -48,7 +48,7 @@ Classe que define um autor para a embed
 
 ### SetUrl
 * Descrição: Define uma url para o autor do embed
-* Retorno: DiscordEmbedAutor
+* Retorno: DiscordEmbedAuthor
 * Estático: Não
 * Parametros:
   * url
@@ -59,7 +59,7 @@ Classe que define um autor para a embed
 
 ### SetIconUrl
 * Descrição: Define um ícone para o autor do embed
-* Retorno: DiscordEmbedAutor
+* Retorno: DiscordEmbedAuthor
 * Estático: Não
 * Parametros:
   * url
@@ -77,7 +77,7 @@ Define nome do autor por função
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $embed= $message.GoNewEmbed();
-$embed= $embed.SetAutor("nome autor");
+$embed= $embed.SetAuthor("nome autor");
 $metadata.SendMessage();
 ```
 
@@ -86,7 +86,7 @@ Define nome do autor e link por função
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $embed= $message.GoNewEmbed();
-$embed= $embed.SetAutor("nome autor","https://github.com/Propeus/psc-discord-webhook/");
+$embed= $embed.SetAuthor("nome autor","https://github.com/Propeus/psc-discord-webhook/");
 $metadata.SendMessage();
 ```
 
@@ -95,7 +95,7 @@ Define nome do autor, link e icone por função
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $embed= $message.GoNewEmbed();
-$embed= $embed.SetAutor("nome autor","https://github.com/Propeus/psc-discord-webhook/","https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg");
+$embed= $embed.SetAuthor("nome autor","https://github.com/Propeus/psc-discord-webhook/","https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg");
 $metadata.SendMessage();
 ```
 
@@ -104,8 +104,8 @@ Define nome do autor por propriedade
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $embed= $message.GoNewEmbed();
-$autor= $embed.GoAutor();
-$autor.name="nome autor"
+$author= $embed.GoAuthor();
+$author.name="nome autor"
 $metadata.SendMessage();
 ```
 
@@ -114,9 +114,9 @@ Define nome do autor, link por propriedade
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $embed= $message.GoNewEmbed();
-$autor= $embed.GoAutor();
-$autor.name="nome autor"
-$autor.url="https://github.com/Propeus/psc-discord-webhook/"
+$author= $embed.GoAuthor();
+$author.name="nome autor"
+$author.url="https://github.com/Propeus/psc-discord-webhook/"
 $metadata.SendMessage();
 ```
 
@@ -125,10 +125,10 @@ Define nome do autor, link e icone por propriedade
 $metadata = New-DiscordMetadata -url_webhook $wh
 $message= $metadata.GoMessage();
 $embed= $message.GoNewEmbed();
-$autor= $embed.GoAutor();
-$autor.name="nome autor"
-$autor.url="https://github.com/Propeus/psc-discord-webhook/"
-$autor.icon_url="https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg"
+$author= $embed.GoAuthor();
+$author.name="nome autor"
+$author.url="https://github.com/Propeus/psc-discord-webhook/"
+$author.icon_url="https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg"
 $metadata.SendMessage();
 ```
 ### using module
@@ -138,7 +138,7 @@ Define um novo autor com nome
 [DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
 [DiscordMessage]$message = $metadata.GoMessage();
 [DiscordEmbed]$embed = [DiscordEmbed]::new()
-$embed.author = [DiscordEmdebAutor]::new("nome autor");
+$embed.author = [DiscordEmdebAuthor]::new("nome autor");
 $metadata.SendMessage();
 ```
 
@@ -147,7 +147,7 @@ Define um novo autor com nome e link
 [DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
 [DiscordMessage]$message = $metadata.GoMessage();
 [DiscordEmbed]$embed = [DiscordEmbed]::new()
-$embed.author = [DiscordEmdebAutor]::new("nome autor","https://github.com/Propeus/psc-discord-webhook/");
+$embed.author = [DiscordEmdebAuthor]::new("nome autor","https://github.com/Propeus/psc-discord-webhook/");
 $metadata.SendMessage();
 ```
 
@@ -156,7 +156,7 @@ Define um novo autor com nome, link e icone
 [DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
 [DiscordMessage]$message = $metadata.GoMessage();
 [DiscordEmbed]$embed = [DiscordEmbed]::new()
-$embed.author = [DiscordEmdebAutor]::new("nome autor","https://github.com/Propeus/psc-discord-webhook/","https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg");
+$embed.author = [DiscordEmdebAuthor]::new("nome autor","https://github.com/Propeus/psc-discord-webhook/","https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg");
 $metadata.SendMessage();
 ```
 
@@ -165,8 +165,8 @@ Define nome do autor por propriedade
 [DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
 [DiscordMessage]$message = $metadata.GoMessage();
 [DiscordEmbed]$embed = [DiscordEmbed]::new()
-[DiscordEmdebAutor]$autor= $embed.GoAutor();
-$autor.name="nome autor"
+[DiscordEmdebAuthor]$author= $embed.GoAuthor();
+$author.name="nome autor"
 $metadata.SendMessage();
 ```
 
@@ -175,9 +175,9 @@ Define nome do autor, link por propriedade
 [DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
 [DiscordMessage]$message = $metadata.GoMessage();
 [DiscordEmbed]$embed = [DiscordEmbed]::new()
-[DiscordEmdebAutor]$autor= $embed.GoAutor();
-$autor.name="nome autor"
-$autor.url="https://github.com/Propeus/psc-discord-webhook/"
+[DiscordEmdebAuthor]$author= $embed.GoAuthor();
+$author.name="nome autor"
+$author.url="https://github.com/Propeus/psc-discord-webhook/"
 $metadata.SendMessage();
 ```
 
@@ -186,9 +186,9 @@ Define nome do autor, link e icone por propriedade
 [DiscordMetadata]$metadata = [DiscordMetadata]::new($wh)
 [DiscordMessage]$message = $metadata.GoMessage();
 [DiscordEmbed]$embed = [DiscordEmbed]::new()
-[DiscordEmdebAutor]$autor= $embed.GoAutor();
-$autor.name="nome autor"
-$autor.url="https://github.com/Propeus/psc-discord-webhook/"
-$autor.icon_url="https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg"
+[DiscordEmdebAuthor]$author= $embed.GoAuthor();
+$author.name="nome autor"
+$author.url="https://github.com/Propeus/psc-discord-webhook/"
+$author.icon_url="https://img2.gratispng.com/20180824/jtl/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478.jpg"
 $metadata.SendMessage();
 ```
