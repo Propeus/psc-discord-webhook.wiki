@@ -1,5 +1,5 @@
 # DiscordEmbedField
-Classe que define um autor para a embed
+Classe que define um campo para a embed
 
 * Construtor
   * DiscordEmbedField([string]$name, [string]$value)
